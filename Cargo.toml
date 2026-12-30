@@ -1,0 +1,34 @@
+[package]
+name = "chess-core"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency no_std chess rules core for host and MCU: 64-square mailbox, 16-bit move encoding, single-letter move tokens, fixed-shape tensor view, FEN, game record, perft."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["chess", "no-std", "embedded", "perft", "move-generation"]
+categories = ["embedded", "no-std", "algorithms"]
+rust-version = "1.70"
+repository = "https://github.com/SuperInstance/chess-core"
+documentation = "https://docs.rs/chess-core"
+homepage = "https://crates.io/crates/chess-core"
+publish = true
+exclude = [
+    "logs/*",
+    "scratch/*",
+    "sketches/*/build/*",
+    "off-duty.md",
+]
+
+[lib]
+name = "chess_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+# Zero external dependencies by construction: no [dependencies] table.
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[profile.dev]
+opt-level = 2
